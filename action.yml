@@ -35,8 +35,11 @@ runs:
       shell: bash
       run: |
         echo "Installing cocogitto..."
-        curl -sSL https://github.com/cocogitto/cocogitto/releases/download/6.5.0/cocogitto-6.5.0-x86_64-unknown-linux-musl.tar.gz | tar xz -C /tmp
-        sudo mv /tmp/*/cog /usr/local/bin/
+        curl -fsSL -o /tmp/cocogitto.tar.gz https://github.com/cocogitto/cocogitto/releases/download/6.5.0/cocogitto-6.5.0-x86_64-unknown-linux-musl.tar.gz
+        # sha256 digest of the asset on the cocogitto 6.5.0 release page; update both together
+        echo "9de1086c8b6521a8a01abbd62c562d6d355990f542e3082b49ec4a597f925646  /tmp/cocogitto.tar.gz" | sha256sum -c -
+        tar xzf /tmp/cocogitto.tar.gz -C /tmp
+        sudo mv /tmp/x86_64-unknown-linux-musl/cog /usr/local/bin/
 
     - name: Validate PR Data
       id: validate
