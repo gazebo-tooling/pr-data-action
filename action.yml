@@ -1,6 +1,6 @@
 name: "PR Data Validation"
 description: "Validates that PRs contain changelog files with conventional commits format"
-author: "Your Name"
+author: "Jose Luis Rivero"
 
 branding:
   icon: "check-circle"
